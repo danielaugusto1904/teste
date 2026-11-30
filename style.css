@@ -1,0 +1,71 @@
+:root {
+  --fundo: #ffffff;
+  --texto: #00002d;
+  --suave: #4a4a68;
+  --destaque: #004cff;
+  --verde: #e3ff65;
+  --cartao: #f3f6fd;
+  --borda: #dbe3f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #00002d;
+    --texto: #f5f7ff;
+    --suave: #b8c2e0;
+    --destaque: #94bff1;
+    --cartao: #0c0c45;
+    --borda: #1f1f5c;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3, .marca { font-family: "Arimo", Arial, sans-serif; font-weight: 700; line-height: 1.15; }
+
+.topo {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  max-width: 1040px; margin: 0 auto; padding: 20px 16px;
+}
+.topo nav { display: flex; gap: 20px; }
+.topo nav a { color: var(--suave); text-decoration: none; }
+.topo nav a:hover { color: var(--texto); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+.hero { padding: 72px 0 56px; }
+.pilula {
+  display: inline-block; margin: 0 0 20px; padding: 4px 12px; border-radius: 999px;
+  background: var(--verde); color: #00002d; font-size: 14px; font-weight: 500;
+}
+.hero h1 { font-size: clamp(36px, 7vw, 64px); margin: 0 0 16px; }
+.sub { font-size: 20px; color: var(--suave); max-width: 560px; margin: 0 0 28px; }
+
+.botao {
+  display: inline-block; padding: 12px 22px; border-radius: 8px;
+  background: var(--destaque); color: #fff; text-decoration: none; font-weight: 500;
+  border: 2px solid var(--destaque);
+}
+@media (prefers-color-scheme: dark) { .botao { color: #00002d; } }
+.botao.contorno { background: transparent; color: var(--destaque); }
+
+.bloco { padding: 48px 0; border-top: 1px solid var(--borda); }
+.bloco h2 { font-size: 32px; margin: 0 0 16px; }
+
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 20px; }
+.cartao h3 { margin: 0 0 8px; font-size: 20px; }
+.cartao p { margin: 0; color: var(--suave); }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.rodape { text-align: center; color: var(--suave); padding: 40px 16px; font-size: 14px; }
+
+@media (max-width: 480px) {
+  .topo { flex-direction: column; align-items: flex-start; }
+}
