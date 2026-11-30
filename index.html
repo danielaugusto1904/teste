@@ -3,55 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel Souza</title>
-  <meta name="description" content="Página pessoal do Daniel Souza.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <title>Controle de Pedidos</title>
+  <meta name="description" content="Controle de pedidos e estoque por setor.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a4b1f'/%3E%3Cpath d='M8 11h16v4H8zm0 6h16v4H8z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script defer src="db.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="topo">
-    <span class="marca">Daniel Souza</span>
-    <nav>
-      <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
+  <section id="login" class="login" hidden>
+    <form id="f-login" class="card login-card">
+      <h1 id="login-titulo">Controle de Pedidos</h1>
+      <p class="muted">Entre com o e-mail e a senha cadastrados pelo administrador.</p>
+      <label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+      <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="btn">Entrar</button>
+      <p id="login-erro" class="erro" hidden></p>
+    </form>
+  </section>
 
-  <main>
-    <section class="hero">
-      <p class="pilula">Site no ar pelo GitHub Pages</p>
-      <h1>Olá, eu sou o Daniel.</h1>
-      <p class="sub">Esta é a primeira versão do meu site. Em breve, mais novidades por aqui.</p>
-      <a class="botao" href="#contato">Fale Comigo</a>
-    </section>
-
-    <section id="sobre" class="bloco">
-      <h2>Sobre</h2>
-      <p>Escreva aqui um parágrafo curto sobre você: o que faz, para quem e por quê.</p>
-    </section>
-
-    <section id="servicos" class="bloco">
-      <h2>Serviços</h2>
-      <div class="cartoes">
-        <article class="cartao"><h3>Serviço Um</h3><p>Descrição curta do primeiro serviço.</p></article>
-        <article class="cartao"><h3>Serviço Dois</h3><p>Descrição curta do segundo serviço.</p></article>
-        <article class="cartao"><h3>Serviço Três</h3><p>Descrição curta do terceiro serviço.</p></article>
+  <div id="app" hidden>
+    <header class="topo">
+      <div class="marca"><span class="logo" aria-hidden="true"></span><span id="nome-empresa">Controle de Pedidos</span></div>
+      <nav class="menu" id="menu">
+        <a href="#painel">Painel</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#estoque">Estoque</a>
+        <a href="#setores">Setores</a>
+        <a href="#config">Configurações</a>
+      </nav>
+      <div class="usuario">
+        <span id="modo" class="modo"></span>
+        <button class="btn sec peq" data-acao="atualizar" title="Recarregar dados">Atualizar</button>
       </div>
-    </section>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
 
-    <section id="contato" class="bloco">
-      <h2>Contato</h2>
-      <p>Troque os links abaixo pelos seus.</p>
-      <div class="links">
-        <a class="botao" href="#">LinkedIn</a>
-        <a class="botao contorno" href="#">WhatsApp</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">© 2026 Daniel Souza</footer>
+  <dialog id="modal"><div id="modal-corpo"></div></dialog>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="impressao"></div>
 </body>
 </html>
